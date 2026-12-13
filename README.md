@@ -16,12 +16,32 @@ pip install git+https://github.com/d4l3k/monarch-api.git
 ## Basic Usage
 
 ```py
+import asyncio
 import monarch
 
-client = monarch.Client(token="...")
+async def main():
+    # Login with email/password (pass totp="123456" if MFA is enabled).
+    # Uses trusted_device=True by default to obtain a long-lived session token.
+    client = monarch.Client.login(
+        username="you@example.com",
+        password="...",
+        totp="123456",
+    )
 
-for transaction in client.transactions():
-    print(transaction)
+    # Or reuse a saved token:
+    # client = monarch.Client(token="...")
+
+    # Or authenticate with browser cookies if login triggers a CAPTCHA:
+    # client = monarch.Client.from_cookies("session_id=...; csrftoken=...")
+
+    async for transaction in client.transactions_async():
+        print(transaction)
+
+    tags = await client.tags_async()
+    accounts = await client.accounts_async()
+    categories = await client.categories_async()
+
+asyncio.run(main())
 ```
 
 ## License

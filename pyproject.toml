@@ -4,13 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "monarch-api"
-version = "0.0.1"
+version = "0.1.0"
 authors = [
   { name="Tristan Rice", email="rice@fn.lc" },
 ]
 description = "Unofficial monarch API"
 readme = "README.md"
-requires-python = ">=3.7"
+requires-python = ">=3.9"
+dependencies = [
+    "gql[aiohttp]>=3.4",
+    "requests>=2.28",
+]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
@@ -18,5 +22,8 @@ classifiers = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/pypa/sampleproject"
-"Bug Tracker" = "https://github.com/pypa/sampleproject/issues"
+"Homepage" = "https://github.com/d4l3k/monarch-api"
+"Bug Tracker" = "https://github.com/d4l3k/monarch-api/issues"
+
+[tool.setuptools.packages.find]
+include = ["monarch*"]
